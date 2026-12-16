@@ -1,0 +1,85 @@
+﻿table,dimension,règle,avant_%,après_%,lignes_avant,lignes_après,gain_pts
+customers,Complétude,customer_id renseigné,100.0,100.0,99441,99441,0.0
+customers,Complétude,customer_unique_id renseigné,100.0,100.0,99441,99441,0.0
+customers,Complétude,customer_zip_code_prefix renseigné,100.0,100.0,99441,99441,0.0
+customers,Complétude,customer_city renseigné,100.0,100.0,99441,99441,0.0
+customers,Complétude,customer_state renseigné,100.0,100.0,99441,99441,0.0
+geolocation,Complétude,geolocation_zip_code_prefix renseigné,100.0,100.0,1000163,19010,0.0
+geolocation,Complétude,geolocation_lat renseigné,100.0,100.0,1000163,19010,0.0
+geolocation,Complétude,geolocation_lng renseigné,100.0,100.0,1000163,19010,0.0
+geolocation,Complétude,geolocation_city renseigné,100.0,100.0,1000163,19010,0.0
+geolocation,Complétude,geolocation_state renseigné,100.0,100.0,1000163,19010,0.0
+order_items,Complétude,order_id renseigné,100.0,100.0,112650,112650,0.0
+order_items,Complétude,order_item_id renseigné,100.0,100.0,112650,112650,0.0
+order_items,Complétude,product_id renseigné,100.0,100.0,112650,112650,0.0
+order_items,Complétude,seller_id renseigné,100.0,100.0,112650,112650,0.0
+order_items,Complétude,shipping_limit_date renseigné,100.0,100.0,112650,112650,0.0
+order_items,Complétude,price renseigné,100.0,100.0,112650,112650,0.0
+order_items,Complétude,freight_value renseigné,100.0,100.0,112650,112650,0.0
+payments,Complétude,order_id renseigné,100.0,100.0,103886,103877,0.0
+payments,Complétude,payment_sequential renseigné,100.0,100.0,103886,103877,0.0
+payments,Complétude,payment_type renseigné,100.0,100.0,103886,103877,0.0
+payments,Complétude,payment_installments renseigné,100.0,100.0,103886,103877,0.0
+payments,Complétude,payment_value renseigné,100.0,100.0,103886,103877,0.0
+reviews,Complétude,review_id renseigné,100.0,100.0,99224,98410,0.0
+reviews,Complétude,order_id renseigné,100.0,100.0,99224,98410,0.0
+reviews,Complétude,review_score renseigné,100.0,100.0,99224,98410,0.0
+reviews,Complétude,review_creation_date renseigné,100.0,100.0,99224,98410,0.0
+reviews,Complétude,review_answer_timestamp renseigné,100.0,100.0,99224,98410,0.0
+orders,Complétude,order_id renseigné,100.0,100.0,99441,99441,0.0
+orders,Complétude,customer_id renseigné,100.0,100.0,99441,99441,0.0
+orders,Complétude,order_status renseigné,100.0,100.0,99441,99441,0.0
+orders,Complétude,order_purchase_timestamp renseigné,100.0,100.0,99441,99441,0.0
+orders,Complétude,order_estimated_delivery_date renseigné,100.0,100.0,99441,99441,0.0
+products,Complétude,product_id renseigné,100.0,100.0,32951,32951,0.0
+products,Complétude,product_category_name renseigné,98.15,100.0,32951,32951,1.85
+products,Complétude,product_weight_g renseigné,99.99,99.99,32951,32951,0.0
+products,Complétude,product_length_cm renseigné,99.99,99.99,32951,32951,0.0
+products,Complétude,product_height_cm renseigné,99.99,99.99,32951,32951,0.0
+products,Complétude,product_width_cm renseigné,99.99,99.99,32951,32951,0.0
+sellers,Complétude,seller_id renseigné,100.0,100.0,3095,3095,0.0
+sellers,Complétude,seller_zip_code_prefix renseigné,100.0,100.0,3095,3095,0.0
+sellers,Complétude,seller_city renseigné,100.0,100.0,3095,3095,0.0
+sellers,Complétude,seller_state renseigné,100.0,100.0,3095,3095,0.0
+translation,Complétude,product_category_name renseigné,100.0,100.0,71,74,0.0
+translation,Complétude,product_category_name_english renseigné,100.0,100.0,71,74,0.0
+customers,Unicité,clé customer_id unique,100.0,100.0,99441,99441,0.0
+geolocation,Unicité,clé geolocation_zip_code_prefix unique,1.9,100.0,1000163,19010,98.1
+order_items,Unicité,clé order_id+order_item_id unique,100.0,100.0,112650,112650,0.0
+payments,Unicité,clé order_id+payment_sequential unique,100.0,100.0,103886,103877,0.0
+reviews,Unicité,clé review_id unique,99.18,100.0,99224,98410,0.82
+orders,Unicité,clé order_id unique,100.0,100.0,99441,99441,0.0
+products,Unicité,clé product_id unique,100.0,100.0,32951,32951,0.0
+sellers,Unicité,clé seller_id unique,100.0,100.0,3095,3095,0.0
+translation,Unicité,clé product_category_name unique,100.0,100.0,71,74,0.0
+customers,Unicité,ligne complète unique,100.0,100.0,99441,99441,0.0
+customers,Validité,code postal sur 5 chiffres,100.0,100.0,99441,99441,0.0
+customers,Validité,État dans les 27 UF,100.0,100.0,99441,99441,0.0
+sellers,Validité,code postal sur 5 chiffres,100.0,100.0,3095,3095,0.0
+sellers,Validité,État dans les 27 UF,100.0,100.0,3095,3095,0.0
+geolocation,Validité,code postal sur 5 chiffres,100.0,100.0,1000163,19010,0.0
+geolocation,Validité,coordonnées dans le Brésil,100.0,100.0,1000163,19010,0.0
+order_items,Validité,price > 0,100.0,100.0,112650,112650,0.0
+order_items,Validité,freight_value >= 0,100.0,100.0,112650,112650,0.0
+payments,Validité,payment_value > 0,99.99,100.0,103886,103877,0.01
+payments,Validité,payment_installments >= 1,100.0,100.0,103886,103877,0.0
+payments,Validité,payment_type dans la liste,100.0,100.0,103886,103877,0.0
+reviews,Validité,review_score entre 1 et 5,100.0,100.0,99224,98410,0.0
+orders,Validité,order_status dans la liste,100.0,100.0,99441,99441,0.0
+products,Validité,poids > 0,99.98,99.98,32951,32951,0.0
+orders,Cohérence,approbation >= achat,100.0,100.0,99441,99441,0.0
+orders,Cohérence,remise transporteur >= approbation,98.63,98.63,99441,99441,0.0
+orders,Cohérence,livraison client >= remise transporteur,99.98,99.98,99441,99441,0.0
+orders,Cohérence,estimée >= achat,100.0,100.0,99441,99441,0.0
+orders,Cohérence,delivered => date de livraison renseignée,99.99,99.99,99441,99441,0.0
+orders,Cohérence,customer_id existe dans customers,100.0,100.0,99441,99441,0.0
+order_items,Cohérence,order_id existe dans orders,100.0,100.0,112650,112650,0.0
+order_items,Cohérence,product_id existe dans products,100.0,100.0,112650,112650,0.0
+order_items,Cohérence,seller_id existe dans sellers,100.0,100.0,112650,112650,0.0
+payments,Cohérence,order_id existe dans orders,100.0,100.0,103886,103877,0.0
+reviews,Cohérence,order_id existe dans orders,100.0,100.0,99224,98410,0.0
+reviews,Cohérence,réponse >= création,100.0,100.0,99224,98410,0.0
+products,Cohérence,catégorie présente dans la traduction,98.11,100.0,32951,32951,1.89
+customers,Cohérence,préfixe postal présent dans geolocation,99.72,99.72,99441,99441,0.0
+sellers,Cohérence,préfixe postal présent dans geolocation,99.77,99.77,3095,3095,0.0
+orders,Cohérence,"paiements = articles + transport (±0,01) [commandes avec les deux]",99.61,99.61,98665,98665,0.0

@@ -1,0 +1,53 @@
+﻿table,colonne,type,description,rôle,non_nuls,manquants_%,distincts,exemple,min,max
+customers,customer_id,Texte (hash 32),Identifiant du client dans la commande ; régénéré à chaque commande,PK,99441,0.0,99441,06b8999e2fba1a1fbc88172c00ba8bc7,,
+customers,customer_unique_id,Texte (hash 32),Identifiant stable de la personne ; sert de clé d'analyse client,clé d'analyse client,99441,0.0,96096,861eff4711a542e4b93843c6dd7febb0,,
+customers,customer_zip_code_prefix,Texte (5 chiffres),5 premiers chiffres du code postal du client,FK (souple) -> geolocation.geolocation_zip_code_prefix,99441,0.0,14994,14409,,
+customers,customer_city,Texte,Ville du client,,99441,0.0,4119,franca,,
+customers,customer_state,Texte (2),État (UF) du client,,99441,0.0,27,SP,,
+geolocation,geolocation_zip_code_prefix,Texte (5 chiffres),Préfixe de code postal (répété sur plusieurs points),PK,1000163,0.0,19015,01037,,
+geolocation,geolocation_lat,Décimal,Latitude du point,,1000163,0.0,717372,-23.54562128115268,-36.6053744107061,45.06593318269697
+geolocation,geolocation_lng,Décimal,Longitude du point,,1000163,0.0,717615,-46.63929204800168,-101.46676644931476,121.10539381057764
+geolocation,geolocation_city,Texte,Ville associée au point,,1000163,0.0,8011,sao paulo,,
+geolocation,geolocation_state,Texte (2),État (UF) associé au point,,1000163,0.0,27,SP,,
+order_items,order_id,Texte (hash 32),Commande à laquelle appartient l'article,PK composite (1/2) ; FK -> orders.order_id,112650,0.0,98666,00010242fe8c5a6d1ba2dd792cb16214,,
+order_items,order_item_id,Entier,"Numéro séquentiel de l'article dans la commande (1, 2, 3...)",PK composite (2/2),112650,0.0,21,1,1.0,21.0
+order_items,product_id,Texte (hash 32),Produit vendu,FK -> products.product_id,112650,0.0,32951,4244733e06e7ecb4970a6e2683c13e61,,
+order_items,seller_id,Texte (hash 32),Vendeur de l'article,FK -> sellers.seller_id,112650,0.0,3095,48436dade18ac8b2bce089ec2a041202,,
+order_items,shipping_limit_date,Date-heure,Date limite d'expédition par le vendeur au transporteur,,112650,0.0,93318,2017-09-19 09:45:35,2016-09-19 00:15:34,2020-04-09 22:35:08
+order_items,price,Décimal (BRL),Prix de l'article hors transport,,112650,0.0,5968,58.90,0.85,6735.0
+order_items,freight_value,Décimal (BRL),Frais de transport alloués à l'article,,112650,0.0,6999,13.29,0.0,409.68
+payments,order_id,Texte (hash 32),Commande payée,PK composite (1/2) ; FK -> orders.order_id,103886,0.0,99440,b81ef226f3fe1789b1e8b2acac839d17,,
+payments,payment_sequential,Entier,Numéro de la séquence de paiement au sein de la commande,PK composite (2/2),103886,0.0,29,1,1.0,29.0
+payments,payment_type,Texte,"Moyen de paiement (credit_card, boleto, voucher, debit_card)",,103886,0.0,5,credit_card,,
+payments,payment_installments,Entier,Nombre de mensualités choisies,,103886,0.0,24,8,0.0,24.0
+payments,payment_value,Décimal (BRL),Montant de la séquence de paiement,,103886,0.0,29077,99.33,0.0,13664.08
+reviews,review_id,Texte (hash 32),Identifiant de l'évaluation (peut se répéter sur plusieurs commandes),PK,99224,0.0,98410,7bc2406110b926393aa56f80a40eba40,,
+reviews,order_id,Texte (hash 32),Commande évaluée,FK -> orders.order_id,99224,0.0,98673,73fc7af87114b39712e6da79b0a377eb,,
+reviews,review_score,Entier (1 à 5),Note de satisfaction,,99224,0.0,5,4,1.0,5.0
+reviews,review_comment_title,Texte,Titre du commentaire (souvent vide),,11568,88.34,4527,recomendo,,
+reviews,review_comment_message,Texte,Corps du commentaire (souvent vide),,40977,58.7,36159,Recebi bem antes do prazo estipulado.,,
+reviews,review_creation_date,Date-heure,Date d'envoi de l'enquête de satisfaction,,99224,0.0,636,2018-01-18 00:00:00,2016-10-02 00:00:00,2018-08-31 00:00:00
+reviews,review_answer_timestamp,Date-heure,Date de réponse du client,,99224,0.0,98248,2018-01-18 21:46:59,2016-10-07 18:32:28,2018-10-29 12:27:35
+orders,order_id,Texte (hash 32),Identifiant unique de la commande,PK,99441,0.0,99441,e481f51cbdc54678b7cc49136f2d6af7,,
+orders,customer_id,Texte (hash 32),Client de la commande (lien vers customers.customer_id),FK -> customers.customer_id,99441,0.0,99441,9ef432eb6251297304e76186b10a928d,,
+orders,order_status,Texte,"Statut : created, approved, invoiced, processing, shipped, delivered, unavailable, canceled",,99441,0.0,8,delivered,,
+orders,order_purchase_timestamp,Date-heure,Date d'achat,,99441,0.0,98875,2017-10-02 10:56:33,2016-09-04 21:15:19,2018-10-17 17:30:18
+orders,order_approved_at,Date-heure,Date d'approbation du paiement,,99281,0.16,90733,2017-10-02 11:07:15,2016-09-15 12:16:38,2018-09-03 17:40:06
+orders,order_delivered_carrier_date,Date-heure,Date de remise au transporteur,,97658,1.79,81018,2017-10-04 19:55:00,2016-10-08 10:34:01,2018-09-11 19:48:28
+orders,order_delivered_customer_date,Date-heure,Date de livraison effective au client,,96476,2.98,95664,2017-10-10 21:25:13,2016-10-11 13:46:32,2018-10-17 13:22:46
+orders,order_estimated_delivery_date,Date-heure,Date de livraison estimée promise au client,,99441,0.0,459,2017-10-18 00:00:00,2016-09-30 00:00:00,2018-11-12 00:00:00
+products,product_id,Texte (hash 32),Identifiant unique du produit,PK,32951,0.0,32951,1e9e8ef04dbcff4541ed26657ea517e5,,
+products,product_category_name,Texte,Catégorie en portugais,FK -> translation.product_category_name,32341,1.85,73,perfumaria,,
+products,product_name_lenght,Entier,Longueur du nom du produit (orthographe d'origine « lenght »),,32341,1.85,66,40,5.0,76.0
+products,product_description_lenght,Entier,Longueur de la description (orthographe d'origine),,32341,1.85,2960,287,4.0,3992.0
+products,product_photos_qty,Entier,Nombre de photos,,32341,1.85,19,1,1.0,20.0
+products,product_weight_g,Décimal (g),Poids en grammes,,32949,0.01,2204,225,0.0,40425.0
+products,product_length_cm,Décimal (cm),Longueur,,32949,0.01,99,16,7.0,105.0
+products,product_height_cm,Décimal (cm),Hauteur,,32949,0.01,102,10,2.0,105.0
+products,product_width_cm,Décimal (cm),Largeur,,32949,0.01,95,14,6.0,118.0
+sellers,seller_id,Texte (hash 32),Identifiant unique du vendeur,PK,3095,0.0,3095,3442f8959a84dea7ee197c632cb2df15,,
+sellers,seller_zip_code_prefix,Texte (5 chiffres),Préfixe de code postal du vendeur,FK (souple) -> geolocation.geolocation_zip_code_prefix,3095,0.0,2246,13023,,
+sellers,seller_city,Texte,Ville du vendeur,,3095,0.0,611,campinas,,
+sellers,seller_state,Texte (2),État (UF) du vendeur,,3095,0.0,23,SP,,
+translation,product_category_name,Texte,Catégorie en portugais,PK,71,0.0,71,beleza_saude,,
+translation,product_category_name_english,Texte,Catégorie en anglais,,71,0.0,71,health_beauty,,

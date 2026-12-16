@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16
+    container_name: olist_pg
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: olist123
+      POSTGRES_DB: olist_dw
+    ports:
+      - "5432:5432"
+    volumes:
+      - olist_data:/var/lib/postgresql/data
+volumes:
+  olist_data:

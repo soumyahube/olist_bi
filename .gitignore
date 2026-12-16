@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+data/
+audit/resultats/clean_*.csv
+audit/resultats/rejets_*.csv
+.env
