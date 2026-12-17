@@ -1,0 +1,36 @@
+// Q23 : constellation de faits Olist (dimensions conformes partagées entre faits)
+digraph constellation {
+    rankdir=LR;
+    graph [fontname="DejaVu Sans", fontsize=15, labelloc=t, pad=0.3, nodesep=0.35, ranksep=1.8,
+           label="Constellation de faits Olist : dimensions conformes\n "];
+    node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", margin="0.14,0.07", penwidth=1.4];
+    edge  [color="#5a6b7b", arrowsize=0.7, penwidth=1.1, fontname="DejaVu Sans", fontsize=9];
+
+    node [fillcolor="#FDE9D0", color="#E08A2E"];
+    fact_ventes      [label="fact_ventes\ngrain : un article"];
+    fact_commandes   [label="fact_commandes\ngrain : une commande"];
+    fact_paiements   [label="fact_paiements\ngrain : une séquence de paiement"];
+    fact_evaluations [label="fact_evaluations\ngrain : une évaluation"];
+
+    node [fillcolor="#DCEBFA", color="#1F5FA8"];
+    dim_date            [label="dim_date\n(8 rôles)"];
+    dim_client          [label="dim_client\nune personne, Type 1"];
+    dim_geographie      [label="dim_geographie\nun préfixe postal"];
+    dim_statut_commande [label="dim_statut_commande"];
+    dim_vendeur         [label="dim_vendeur"];
+    dim_produit         [label="dim_produit"];
+    dim_moyen_paiement  [label="dim_moyen_paiement"];
+
+    fact_ventes -> dim_date [label="achat, limite d'expédition"];
+    fact_ventes -> {dim_client dim_vendeur dim_produit dim_statut_commande};
+    fact_ventes -> dim_geographie [label="client, vendeur"];
+
+    fact_commandes -> dim_date [label="5 rôles"];
+    fact_commandes -> {dim_client dim_geographie dim_statut_commande};
+
+    fact_paiements -> dim_date [label="achat"];
+    fact_paiements -> {dim_client dim_statut_commande dim_moyen_paiement};
+
+    fact_evaluations -> dim_date [label="création, réponse"];
+    fact_evaluations -> {dim_client dim_geographie dim_statut_commande};
+}

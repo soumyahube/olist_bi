@@ -1,0 +1,31 @@
+﻿test;verification;observe;resultat
+Q21;commandes avec plusieurs vendeurs (pas de seller_id dans fact_commandes);1278;OK
+Q21;commandes avec plusieurs moyens de paiement (dim_moyen_paiement sur fact_paiements);2246;OK
+Q22;fact_ventes : lignes = clés distinctes;112650 = 112650;OK
+Q22;fact_commandes : lignes = clés distinctes;99441 = 99441;OK
+Q22;fact_paiements : lignes = clés distinctes;103877 = 103877;OK
+Q22;fact_evaluations : lignes = clés distinctes;98410 = 98410;OK
+Q22;lignes orphelines (articles, paiements, évaluations);"0 ; 0 ; 0";OK
+Q22;GMV agrégé au grain commande;13591643,70;OK
+Q22;transport agrégé au grain commande;2251909,54;OK
+Q22;commandes sans article conservées;775;OK
+Q22;total des paiements;16008872,12;OK
+Q22;commandes évaluées après R11 (98673 avant, limite connue);98128;OK
+Q23;DDL et chargement exécutés deux fois sans erreur;code 0 et 0;OK
+Q23;dim_client = personnes distinctes;96096;OK
+Q23;dim_vendeur;3095;OK
+Q23;dim_produit;32951;OK
+Q23;dim_geographie;19010;OK
+Q23;dim_statut_commande et dim_moyen_paiement;"8 ; 4";OK
+Q23;doublons de clé de substitution (dim_client);0;OK
+Q23;clés étrangères par fait;"8 ; 8 ; 4 ; 5";OK
+Q23;membre inconnu (-1) dans les 7 dimensions;7 sur 7;OK
+Q23;clients et vendeurs sans géographie (vers -1);"279 ; 7";OK
+Q24;dim_date exécutée deux fois sans erreur;INSERT 0 1827 et INSERT 0 1827;OK
+Q24;dim_date : jours sans trou et clés uniques;1827 = 1827 = 1827;OK
+Q24;dates des données absentes de dim_date;0;OK
+Q24;rôles de orders (achat, approbation, transporteur, livraison, estimée);99441 sur chaque rôle;OK
+Q24;rôle limite d'expédition;112650;OK
+Q24;rôles création et réponse des évaluations;"98410 ; 98410";OK
+Q24;GMV via dim_date égal au GMV direct;13591643,70;OK
+Q24;mois incomplets 2016-09 et 2018-10;"false ; false";OK

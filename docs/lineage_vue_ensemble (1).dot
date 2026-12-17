@@ -1,0 +1,88 @@
+// Vue d'ensemble du Data Lineage Olist BI (Q20, mise à jour Partie 4) : plein = réalisé (Parties 2, 3 et dimensions de la Partie 4), pointillé = prévu (chargement des faits, Parties 5, 6 et 13)
+digraph vue_ensemble {
+    rankdir=LR;
+    graph [fontname="DejaVu Sans", fontsize=15, labelloc=t, pad=0.3, nodesep=0.3, ranksep=1.5, newrank=true,
+           label="Data Lineage : vue d'ensemble de la source au rapport\n "];
+    node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", margin="0.14,0.07", penwidth=1.4];
+    edge  [color="#5a6b7b", arrowsize=0.7, penwidth=1.1];
+
+    subgraph cluster_src {
+        label="1. Sources CSV et staging\nréalisé (Q14)"; labeljust=l; style="rounded"; color="#1F5FA8"; fontcolor="#1F5FA8"; penwidth=1.6;
+        node [fillcolor="#DCEBFA", color="#1F5FA8"];
+        s_orders [label="olist_orders_dataset.csv\n→ staging.orders"];
+        s_items  [label="olist_order_items_dataset.csv\n→ staging.order_items"];
+        s_pay    [label="olist_order_payments_dataset.csv\n→ staging.payments"];
+        s_rev    [label="olist_order_reviews_dataset.csv\n→ staging.reviews"];
+        s_cust   [label="olist_customers_dataset.csv\n→ staging.customers"];
+        s_sell   [label="olist_sellers_dataset.csv\n→ staging.sellers"];
+        s_prod   [label="olist_products_dataset.csv\n→ staging.products"];
+        s_trad   [label="product_category_name_translation.csv\n→ staging.translation"];
+        s_geo    [label="olist_geolocation_dataset.csv\n→ staging.geolocation"];
+        s_exec   [label="pipeline.py et\nreconciliation.py", fillcolor="#E3F3E3", color="#2E7D32"];
+    }
+    subgraph cluster_clean {
+        label="2. clean_final et journaux ETL\nréalisé (Q15, Q16, Q19)"; labeljust=l; style="rounded"; color="#1F5FA8"; fontcolor="#1F5FA8"; penwidth=1.6;
+        node [fillcolor="#DCEBFA", color="#1F5FA8"];
+        c_orders [label="clean_final.orders\nR00 R01 R14 à R17"];
+        c_items  [label="clean_final.order_items\nR00 R01"];
+        c_pay    [label="clean_final.payments\nR08 R09 R10"];
+        c_rev    [label="clean_final.reviews\nR11 R12 R13"];
+        c_cust   [label="clean_final.customers\nR01 R02 R05"];
+        c_sell   [label="clean_final.sellers\nR01 R02 R05"];
+        c_prod   [label="clean_final.products\nR07"];
+        c_trad   [label="clean_final.translation\nR06"];
+        c_geo    [label="clean_final.geolocation\nR02 R03 R04 R05"];
+        g_ctl    [label="ctl.file_ingestion\nctl.journal", fillcolor="#E3F3E3", color="#2E7D32"];
+        g_rej    [label="clean_final.rejets", fillcolor="#E3F3E3", color="#2E7D32"];
+    }
+    subgraph cluster_dw {
+        label="3. Data Warehouse (schéma dw)\ndimensions chargées (Q23, Q24) ; faits créés, chargement prévu"; labeljust=l; style="rounded"; color="#1F5FA8"; fontcolor="#1F5FA8"; penwidth=1.6;
+        node [fillcolor="#DCEBFA", color="#1F5FA8"];
+        d_client [label="dim_client\ngrain : une personne"];
+        d_vend   [label="dim_vendeur"];
+        d_prod   [label="dim_produit\n(catégorie traduite)"];
+        d_geo    [label="dim_geographie\ngrain : un préfixe postal"];
+        d_statut [label="dim_statut_commande"];
+        d_moyen  [label="dim_moyen_paiement"];
+        d_date   [label="dim_date\n8 rôles temporels"];
+        node [fillcolor="white", color="#7a7a7a", style="rounded,dashed,filled", fontcolor="#333333"];
+        f_ventes [label="fact_ventes\ngrain : un article"];
+        f_cmd    [label="fact_commandes\ngrain : une commande"];
+        f_pay    [label="fact_paiements\ngrain : une séquence"];
+        f_eval   [label="fact_evaluations\ngrain : une évaluation"];
+        d_gov    [label="schéma de gouvernance"];
+    }
+    subgraph cluster_rep {
+        label="4. Rapport Power BI\nprévu (Parties 5, 6 et 13)"; labeljust=l; style="rounded,dashed"; color="#7a7a7a"; fontcolor="#555555"; penwidth=1.6;
+        node [fillcolor="white", color="#7a7a7a", style="rounded,dashed,filled", fontcolor="#333333"];
+        p91 [label="Executive Dashboard\nindicateurs 35, 41, 42, 44, 55"];
+        p93 [label="Customer Intelligence\nindicateur 47"];
+        p94 [label="Logistics & Customer Experience\nindicateurs 51, 52, 54"];
+        p95 [label="Seller & Payment Intelligence\nindicateurs 57, 59"];
+        p96 [label="Forecasting & Governance\nvolumes, rejets, durées, écarts"];
+    }
+    { rank=same; s_orders; s_items; s_pay; s_rev; s_cust; s_sell; s_prod; s_trad; s_geo; s_exec; }
+    { rank=same; c_orders; c_items; c_pay; c_rev; c_cust; c_sell; c_prod; c_trad; c_geo; g_ctl; g_rej; }
+    { rank=same; f_ventes; f_cmd; f_pay; f_eval; d_client; d_vend; d_prod; d_geo; d_statut; d_moyen; d_date; d_gov; }
+    { rank=same; p91; p93; p94; p95; p96; }
+
+    s_orders -> c_orders; s_items -> c_items; s_pay -> c_pay; s_rev -> c_rev; s_cust -> c_cust; s_sell -> c_sell;
+    s_prod -> c_prod; s_trad -> c_trad; s_geo -> c_geo;
+    edge [color="#2E7D32"]; s_exec -> g_ctl; s_exec -> g_rej;
+
+    // alimentation des dimensions (réalisé)
+    edge [style=solid, color="#1F5FA8"];
+    c_cust -> d_client; c_orders -> d_client; c_sell -> d_vend;
+    c_prod -> d_prod; c_trad -> d_prod; c_geo -> d_geo;
+    c_orders -> d_statut; c_pay -> d_moyen; c_orders -> d_date;
+
+    // alimentation des faits et rapport (prévu)
+    edge [style=dashed, color="#7a7a7a"];
+    c_items -> f_ventes; c_orders -> f_ventes; c_orders -> f_cmd; c_items -> f_cmd; c_cust -> f_cmd;
+    c_pay -> f_pay; c_rev -> f_eval;
+    f_ventes -> p91; f_cmd -> p91; f_eval -> p91; d_date -> p91;
+    d_client -> p93; f_cmd -> p93;
+    f_cmd -> p94; f_ventes -> p94;
+    f_ventes -> p95; f_pay -> p95; d_vend -> p95;
+    edge [color="#2E7D32"]; g_ctl -> d_gov; g_rej -> d_gov; d_gov -> p96;
+}
