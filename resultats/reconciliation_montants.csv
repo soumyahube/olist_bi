@@ -1,0 +1,4 @@
+﻿colonne;somme_csv;somme_staging;somme_clean_final;somme_rejets;ecart;reference_partie2;resultat
+order_items.price;13591643,70;13591643,70;13591643,70;0,00;0,00;13591643,70;OK
+order_items.freight_value;2251909,54;2251909,54;2251909,54;0,00;0,00;2251909,54;OK
+payments.payment_value;16008872,12;16008872,12;16008872,12;0,00;0,00;16008872,12;OK

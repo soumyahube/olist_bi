@@ -1,0 +1,9 @@
+﻿element;montant
+Total des paiements (clean_final.payments);16008872,12
+Total articles + transport (clean_final.order_items);15843553,24
+Écart total : paiements - (articles + transport);165318,88
+  dont commandes avec articles et paiements (intérêts de mensualités ?);2870,39
+  dont paiements de commandes sans article;162591,95
+  moins articles de commandes sans paiement;143,46
+Somme des trois composantes;165318,88
+Écart non expliqué;0,00

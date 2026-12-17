@@ -1,0 +1,10 @@
+﻿table;lignes_csv;lignes_staging;rejets;regroupees;ajoutees;lignes_clean_final;attendu;ecart;resultat
+customers;99441;99441;0;0;0;99441;99441;0;OK
+geolocation;1000163;1000163;42;981111;0;19010;19010;0;OK
+order_items;112650;112650;0;0;0;112650;112650;0;OK
+payments;103886;103886;9;0;0;103877;103877;0;OK
+reviews;99224;99224;814;0;0;98410;98410;0;OK
+orders;99441;99441;0;0;0;99441;99441;0;OK
+products;32951;32951;0;0;0;32951;32951;0;OK
+sellers;3095;3095;0;0;0;3095;3095;0;OK
+translation;71;71;0;0;3;74;74;0;OK

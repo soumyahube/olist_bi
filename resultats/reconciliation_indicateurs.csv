@@ -1,0 +1,9 @@
+﻿indicateur;valeur;reference_partie2;resultat
+orders.dq_sans_article;775;775;OK
+orders.dq_ecart_paiement;303;303;OK
+orders.dq_livree_sans_date;8;8;OK
+orders.dq_date_sans_livraison;6;6;OK
+payments.dq_installments_corrigees;2;2;OK
+orders.dq_chronologie_incoherente;1382;-;-
+payments.dq_sequence_discontinue;82;-;-
+reviews.dq_avant_achat;45;-;-

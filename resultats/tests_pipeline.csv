@@ -1,0 +1,20 @@
+﻿test;verification;observe;resultat
+T1;deux exécutions réussies (code retour 0);0 et 0;OK
+T1;2e exécution : fichiers inchangés non rechargés;9 INCHANGE sur 9;OK
+T1;clean_final identique après la 2e exécution;identique (9 tables + rejets);OK
+T2;lot 2 (jusqu'au 31/12/2017) ajoute des commandes;14940 -> 45430 commandes;OK
+T2;relance du lot 2 : ignoré (« lot déjà chargé »);code 0, journal ['IGNORE'];OK
+T2;relance du lot 2 : données et watermark inchangés;"identique (9 tables + rejets) ; watermark 2018-01-01";OK
+T2;dernier lot : résultat identique au chargement complet;identique (9 tables + rejets);OK
+T3;pipeline en erreur (code retour 1);code 1;OK
+T3;journal : sellers = ERREUR, transformation = IGNORE;sellers ['ERREUR'], transformation ['IGNORE'];OK
+T3;staging.sellers intact;3095 -> 3095 lignes;OK
+T3;clean_final intact;identique (9 tables + rejets);OK
+T3;reprise avec les bons fichiers;"code 0 ; identique (9 tables + rejets)";OK
+T4;transformation en erreur et journalisée;retour False, journal [('ERREUR', 'panne simulée juste avant le commit')];OK
+T4;clean_final et watermark intacts (rollback);"identique (9 tables + rejets) ; watermark 2018-10-18";OK
+T4;reprise : transformation réussie, même résultat;identique (9 tables + rejets);OK
+T5;lot en erreur et journalisé;retour False, journal [('ERREUR', 'panne simulée juste avant le commit')];OK
+T5;données et watermark intacts (rollback du lot);"identique (9 tables + rejets) ; watermark 2017-07-01 -> 2017-07-01";OK
+T5;reprise du lot : même résultat que sans panne (T2);identique (9 tables + rejets);OK
+T5;dernier lot : résultat identique au chargement complet;identique (9 tables + rejets);OK
