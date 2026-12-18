@@ -1,0 +1,161 @@
+// ============================================================================
+// Partie 5 - Mesures DAX (Q30 à Q33). Chaque mesure : Nouvelle mesure, table « Mesures ».
+// Prérequis : modèle de modele_semantique.md, dim_date marquée comme table de dates (date_complete).
+// Dossiers d'affichage suggérés : 1 Base, 2 Contexte, 3 Dates, 4 Time Intelligence, 5 Classement, 6 Scénarios.
+// Les KPI complets (formule, grain, validation) viennent en Partie 6 ; ici on pose les fondations.
+// ============================================================================
+
+
+// ---------------------------------------------------------------- 1 Base
+GMV = SUM ( fact_ventes[price] )
+
+Transport = SUM ( fact_ventes[freight_value] )
+
+Paiements = SUM ( fact_paiements[payment_value] )
+
+Nb commandes = SUM ( fact_commandes[nb_commandes] )
+
+Nb articles = SUM ( fact_ventes[quantite] )
+
+GMV commandes = SUM ( fact_commandes[gmv] )
+
+Commandes avec article =
+CALCULATE ( [Nb commandes], fact_commandes[nb_articles] > 0 )
+
+GMV livré =
+CALCULATE ( [GMV], dim_statut_commande[order_status] = "delivered" )
+
+Nb évaluations = SUM ( fact_evaluations[nb_evaluations] )
+
+Score moyen = AVERAGE ( fact_evaluations[review_score] )
+
+// Variables : chaque valeur est calculée une fois, puis réutilisée
+Panier moyen =
+VAR Gmv = [GMV commandes]
+VAR Cmd = [Commandes avec article]
+RETURN
+    DIVIDE ( Gmv, Cmd )
+
+
+// ---------------------------------------------------------------- 2 Contexte de filtre et itérateurs
+// CALCULATE modifie le contexte : ALLSELECTED garde les filtres de la page, retire ceux du visuel
+Part du GMV (sélection) =
+VAR Total = CALCULATE ( [GMV], ALLSELECTED () )
+RETURN
+    DIVIDE ( [GMV], Total )
+
+// REMOVEFILTERS : part d'un produit dans le GMV de toute la période filtrée, quel que soit le produit
+Part du GMV (tous produits) =
+DIVIDE ( [GMV], CALCULATE ( [GMV], REMOVEFILTERS ( dim_produit ) ) )
+
+// Itérateur ligne à ligne : équivalent de SUM ici (quantite = 1), mais montre le contexte de ligne
+GMV (SUMX) =
+SUMX ( fact_ventes, fact_ventes[price] * fact_ventes[quantite] )
+
+// Itérateur sur les personnes : GMV moyen par client acheteur (les clients sans vente sont ignorés)
+GMV moyen par client =
+AVERAGEX ( VALUES ( dim_client[client_key] ), [GMV] )
+
+// Ratio calculé ligne par ligne, puis moyenné (différent de Transport / GMV)
+Ratio transport moyen par article =
+AVERAGEX ( fact_ventes, DIVIDE ( fact_ventes[freight_value], fact_ventes[price] ) )
+
+
+// ---------------------------------------------------------------- 3 Rôles de dates (relations inactives)
+GMV par date limite d'expédition =
+CALCULATE ( [GMV], USERELATIONSHIP ( dim_date[date_key], fact_ventes[date_limite_exped_key] ) )
+
+GMV par État vendeur =
+CALCULATE ( [GMV], USERELATIONSHIP ( dim_geographie[geographie_key], fact_ventes[geographie_vendeur_key] ) )
+
+Commandes par date d'approbation =
+CALCULATE ( [Nb commandes], USERELATIONSHIP ( dim_date[date_key], fact_commandes[date_approbation_key] ) )
+
+Commandes par date de remise au transporteur =
+CALCULATE ( [Nb commandes], USERELATIONSHIP ( dim_date[date_key], fact_commandes[date_transporteur_key] ) )
+
+Commandes par date de livraison =
+CALCULATE ( [Nb commandes], USERELATIONSHIP ( dim_date[date_key], fact_commandes[date_livraison_key] ) )
+
+Commandes par date estimée =
+CALCULATE ( [Nb commandes], USERELATIONSHIP ( dim_date[date_key], fact_commandes[date_estimee_key] ) )
+
+Évaluations par date de réponse =
+CALCULATE ( [Nb évaluations], USERELATIONSHIP ( dim_date[date_key], fact_evaluations[date_reponse_key] ) )
+
+
+// ---------------------------------------------------------------- 4 Time Intelligence
+// Valable de janvier 2017 à août 2018 ; YoY seulement de janvier à août 2018 (voir dim_date.md)
+GMV mois précédent =
+CALCULATE ( [GMV], DATEADD ( dim_date[date_complete], -1, MONTH ) )
+
+GMV MoM % =
+VAR Prec = [GMV mois précédent]
+RETURN
+    IF ( NOT ISBLANK ( Prec ), DIVIDE ( [GMV] - Prec, Prec ) )
+
+GMV année précédente =
+CALCULATE ( [GMV], SAMEPERIODLASTYEAR ( dim_date[date_complete] ) )
+
+GMV YoY % =
+VAR Prec = [GMV année précédente]
+RETURN
+    IF ( NOT ISBLANK ( Prec ), DIVIDE ( [GMV] - Prec, Prec ) )
+
+GMV YTD =
+TOTALYTD ( [GMV], dim_date[date_complete] )
+
+GMV glissant 12 mois =
+CALCULATE (
+    [GMV],
+    DATESINPERIOD ( dim_date[date_complete], MAX ( dim_date[date_complete] ), -12, MONTH )
+)
+
+
+// ---------------------------------------------------------------- 5 Classements dynamiques
+// Top N pilotable : table « Param Top N » (voir section 6)
+Rang catégorie =
+IF ( [GMV] > 0, RANKX ( ALLSELECTED ( dim_produit[categorie_en] ), [GMV], , DESC, DENSE ) )
+
+Rang vendeur =
+IF ( [GMV] > 0, RANKX ( ALLSELECTED ( dim_vendeur[seller_id] ), [GMV], , DESC, DENSE ) )
+
+GMV Top N catégories =
+IF ( [Rang catégorie] <= [Param Top N valeur], [GMV] )
+
+GMV Top N vendeurs =
+IF ( [Rang vendeur] <= [Param Top N valeur], [GMV] )
+
+
+// ---------------------------------------------------------------- 6 Paramètres What-if et paramètres de champs
+// Tables de paramètres : Nouvelle table (Modélisation), puis la mesure associée.
+Param Top N = GENERATESERIES ( 3, 20, 1 )
+
+Param Top N valeur = SELECTEDVALUE ( 'Param Top N'[Value], 10 )
+
+Param Commandes = GENERATESERIES ( -30, 30, 5 )          // variation du nombre de commandes, en %
+
+Param Commandes valeur = SELECTEDVALUE ( 'Param Commandes'[Value], 0 )
+
+Param Panier = GENERATESERIES ( -30, 30, 5 )             // variation du panier moyen, en %
+
+Param Panier valeur = SELECTEDVALUE ( 'Param Panier'[Value], 0 )
+
+// À 0 % / 0 %, GMV scénario = GMV commandes (même base : commandes avec article)
+Commandes scénario =
+[Commandes avec article] * ( 1 + [Param Commandes valeur] / 100 )
+
+Panier scénario =
+[Panier moyen] * ( 1 + [Param Panier valeur] / 100 )
+
+GMV scénario =
+[Commandes scénario] * [Panier scénario]
+
+Écart scénario vs réel =
+[GMV scénario] - [GMV commandes]
+
+// Paramètres de champs : à créer par l'interface (Modélisation > Nouveau paramètre > Champs)
+//   « Choix mesure »     : GMV ; Transport ; Paiements ; Nb commandes ; Panier moyen ; Score moyen
+//   « Choix dimension »  : dim_produit[categorie_en] ; dim_geographie[etat] ; dim_vendeur[etat] ;
+//                          dim_moyen_paiement[libelle] ; dim_statut_commande[libelle]
+// Les placer en axe (dimension) et en valeur (mesure) d'un même visuel, avec un segment pour chacun.

@@ -29,3 +29,42 @@ Q24;rôle limite d'expédition;112650;OK
 Q24;rôles création et réponse des évaluations;"98410 ; 98410";OK
 Q24;GMV via dim_date égal au GMV direct;13591643,70;OK
 Q24;mois incomplets 2016-09 et 2018-10;"false ; false";OK
+Q25;dimensions dégénérées présentes dans les faits (order_id, order_item_id, payment_sequential, review_id);7;OK
+Q25;drill-across par order_id : commandes de fact_ventes retrouvées dans fact_commandes;98666 = 98666;OK
+Q25;SCD1 : un UPDATE écrase l'adresse, sans historique (avant -> après);maceio / AL -> ville modifiee (simulation) / ZZ;OK
+Q25;SCD1 : toutes les commandes du client voient la nouvelle adresse (vues avec la nouvelle sur total);2 sur 2;OK
+Q25;SCD1 : dim_client restaurée après la simulation;maceio;OK
+Q25;SCD2 : personnes dans dim_client_scd2 = personnes de dim_client;96096 = 96096;OK
+Q25;"SCD2 : personnes ayant plusieurs versions (adresse modifiée) ; versions au total";"252 ; 96355";OK
+Q25;SCD2 : une seule version courante par personne;96096 = 96096;OK
+Q25;SCD2 : versions qui se chevauchent pour une même personne;0;OK
+Q25;"SCD2 : chaque commande retrouve exactement une version (lignes ; commandes distinctes ; GMV)";"99441 ; 99441 ; 13591643,70";OK
+Q25;SCD2 : adresse de la version retrouvée différente de celle de la commande;0;OK
+Q25;type 1 seul : commandes dont l'adresse de dim_client diffère de celle de l'achat (ce que le type 2 corrige);272;OK
+Q26;tables du schéma dw (7 dimensions + 4 faits + dim_client_scd2);12;OK
+Q26;vues de rôles de dim_date;8;OK
+Q26;clés primaires des 4 faits;4;OK
+Q26;"clés étrangères par fait (ventes ; commandes ; paiements ; évaluations)";"8 ; 8 ; 4 ; 5";OK
+Q26;index sur les clés étrangères des faits (ix_*);26;OK
+Q28;fact_ventes : lignes = clés distinctes;112650 = 112650;OK
+Q28;fact_commandes : lignes = clés distinctes;99441 = 99441;OK
+Q28;fact_paiements : lignes = clés distinctes;103877 = 103877;OK
+Q28;fact_evaluations : lignes = clés distinctes;98410 = 98410;OK
+Q28;"lignes orphelines (ventes ; commandes ; paiements ; évaluations)";"0 ; 0 ; 0 ; 0";OK
+Q28;client inconnu (-1) dans les 4 faits;"0 ; 0 ; 0 ; 0";OK
+Q28;commandes avec géographie client inconnue (-1) = commandes dont le préfixe postal est absent de geolocation;279;OK
+Q28;commandes sans date de livraison : date_livraison_key = -1 et délai NULL concordent;2965 = 2965;OK
+Q28;volumes des 4 faits (ventes / commandes / paiements / évaluations);112650 / 99441 / 103877 / 98410;OK
+Q28;GMV : fact_ventes = fact_commandes = référence;"13591643,70 ; 13591643,70";OK
+Q28;transport : fact_ventes = fact_commandes = référence;"2251909,54 ; 2251909,54";OK
+Q28;total des paiements = référence;16008872,12;OK
+Q28;articles : somme de nb_articles (commandes) = lignes de fact_ventes;112650 = 112650;OK
+Q28;commandes sans article conservées, mesures à 0;775;OK
+Q28;commandes évaluées : is_latest_review_of_order = commandes distinctes;98128 = 98128;OK
+Q28;"fact_ventes jointe à ses 7 dimensions (8 jointures) : lignes ; GMV";"112650 ; 13591643,70";OK
+Q28;"fact_commandes jointe à ses 6 dimensions (8 jointures) : lignes ; GMV";"99441 ; 13591643,70";OK
+Q28;"fact_paiements jointe à ses 4 dimensions : lignes ; total";"103877 ; 16008872,12";OK
+Q28;"fact_evaluations jointe à ses 5 dimensions : lignes ; évaluations";"98410 ; 98410";OK
+Q28;"jointure naïve ventes x paiements sur order_id : GMV gonflé (naïf ; correct)";"14208119,92 ; 13591643,70";OK
+Q28;"jointure naïve ventes x paiements sur order_id : paiements faussés (naïf ; correct)";"20308134,71 ; 16008872,12";OK
+Q28;agrégation au grain commande puis jointure : écart paiements - (articles + transport) = pont de la Partie 3;165318,88;OK
