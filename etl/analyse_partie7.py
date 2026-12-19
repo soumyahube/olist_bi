@@ -394,7 +394,7 @@ def q63(conn, out, min_cat, min_prod):
         noter("Q63 : 5 paires de catégories les plus fréquentes",
               "; ".join(f"{r.antecedent} + {r.consequent} ({r.n_ab} commandes, lift {r.lift:.1f})" for r in top.itertuples()))
 
-        s = rc.sort_values("n_ab", ascending=False).drop_duplicates(subset="n_ab").head(40)
+        s = rc.head(60)   # toutes les règles (les deux sens de chaque paire)
         fig, ax = plt.subplots(figsize=(7.5, 4.5))
         pt = ax.scatter(s["support"] * 100, s["confiance"] * 100, c=s["lift"], s=np.clip(s["lift"] * 12, 12, 200),
                         cmap="viridis")
