@@ -4,3 +4,4 @@ data/
 audit/resultats/clean_*.csv
 audit/resultats/rejets_*.csv
 .env
+resultats/partie7/*.csv
