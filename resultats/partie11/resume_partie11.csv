@@ -1,0 +1,19 @@
+﻿mesure;valeur
+Mois dans la série;20 (2017-01 à 2018-08)
+GMV total de la série (BRL);13541712.78
+Premier et dernier mois : GMV (BRL);120313 puis 854686
+Entraînement;2017-01 à 2018-02 (14 mois)
+Test;2018-03 à 2018-08 (6 mois)
+Croissance mensuelle estimée sur l'entraînement (%);13.1
+horizon complet (6 mois d'un coup) - naïf;"MAE 87 771 ; RMSE 107 213 ; MAPE 9.0 % ; biais -87 771"
+horizon complet (6 mois d'un coup) - log-linéaire;"MAE 827 041 ; RMSE 928 815 ; MAPE 91.9 % ; biais +827 041"
+glissante (1 mois à la fois) - naïf;"MAE 59 199 ; RMSE 80 999 ; MAPE 6.5 % ; biais -1 751"
+glissante (1 mois à la fois) - log-linéaire;"MAE 449 670 ; RMSE 464 208 ; MAPE 49.2 % ; biais +449 670"
+Meilleur modèle sur l'horizon complet (RMSE le plus bas);naïf
+Réduction de l'erreur RMSE par rapport au naïf (%);-766.3
+Modèle de base pour les commandes;naïf
+Panier moyen de base : moyenne des 6 derniers mois (BRL);140.27
+Scénario pessimiste (commandes -10%, panier -5%);GMV 6 mois = 4 642 646 BRL (-14.5 % vs central)
+Scénario central (commandes +0%, panier +0%);GMV 6 mois = 5 429 995 BRL (+0.0 % vs central)
+Scénario optimiste (commandes +10%, panier +5%);GMV 6 mois = 6 271 644 BRL (+15.5 % vs central)
+Contrôle effet combiné pessimiste : attendu (0,90 x 0,95 - 1) en %;-14.5 contre -14.5

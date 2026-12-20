@@ -1,0 +1,4 @@
+﻿scenario;commandes;gmv;variation_commandes;variation_panier;ecart_vs_central_%
+pessimiste;34840,8;4642645,580380316;-0,1;-0,05;-14,499999999999991
+central;38712,0;5429994,83085417;0,0;0,0;0,0
+optimiste;42583,2;6271644,0296365665;0,1;0,05;15,500000000000004
